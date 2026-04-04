@@ -1,0 +1,160 @@
+﻿@page
+@model kaf.Pages.Books.NewReleasesModel
+
+<div class="container py-4">
+    <h2 class="text-center mb-4 fw-bold text-pink" data-key="releases_title">✨ الإصدارات الجديدة</h2>
+    <p class="text-center mb-5 text-muted px-md-5" data-key="releases_sub">
+        هنا أحدث ما كُتب… كلمات جديدة، لكنها تحمل إحساسًا قديمًا مرّ بك من قبل.
+    </p>
+
+    <div class="row justify-content-center g-4" id="booksGrid">
+    </div>
+
+    <div class="row justify-content-center mt-5 mb-5">
+        <div class="col-md-8 text-center">
+            <h4 class="mb-4 text-pink fw-bold" data-key="gallery_books_title">📚 المجموعة الكاملة في صورة واحدة</h4>
+            <div class="combined-books-container p-2 border-pink-light rounded-5 shadow-lg bg-white overflow-hidden">
+                <img src="~/images/9.jpg" class="img-fluid rounded-4 combined-books-img" alt="All Books" />
+            </div>
+            <p class="mt-3 text-muted small" data-key="gallery_books_desc">
+                هذه الصورة تجمع كافة الإصدارات الجديدة بلمسة فنية واحدة.
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-pink {
+        color: #d63384 !important;
+    }
+
+    .border-pink-light {
+        border: 2px solid #fce4ec;
+    }
+
+    /* بطاقة الكتاب المطورة */
+    .book-card {
+        border: none;
+        border-radius: 20px;
+        background: #fff;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-bottom: 4px solid #fce4ec;
+    }
+
+        .book-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.15) !important;
+            border-bottom-color: #d63384;
+        }
+
+    .book-title {
+        font-size: 1.15rem;
+        margin-bottom: 1rem;
+    }
+
+    .book-desc {
+        font-size: 0.9rem;
+        color: #6c757d;
+        min-height: 80px;
+    }
+
+    .price-tag {
+        background: #fff5f8;
+        color: #d63384;
+        padding: 5px 15px;
+        border-radius: 50px;
+        display: inline-block;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .btn-outline-pink {
+        border: 2px solid #d63384;
+        color: #d63384;
+        font-weight: bold;
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+
+        .btn-outline-pink:hover {
+            background: #d63384;
+            color: #fff;
+        }
+
+    .combined-books-img {
+        transition: 0.5s;
+        cursor: zoom-in;
+    }
+
+        .combined-books-img:hover {
+            transform: scale(1.02);
+        }
+</style>
+
+@section Scripts {
+    <script>
+        // بيانات الكتب باللغتين
+        const booksData = {
+            ar: {
+                releases_title: "✨ الإصدارات الجديدة",
+                releases_sub: "هنا أحدث ما كُتب… كلمات جديدة، لكنها تحمل إحساسًا قديمًا مرّ بك من قبل.",
+                gallery_books_title: "📚 المجموعة الكاملة في صورة واحدة",
+                gallery_books_desc: "هذه الصورة تجمع كافة الإصدارات الجديدة بلمسة فنية واحدة.",
+                soon: "قريبًا 🛒",
+                currency: "كرون",
+                books: [
+                    { title: "الغربة والمهاجرين: لماذا نحن هنا؟", desc: "رحلة فلسفية وشعورية تبحث في معنى الوطن البديل، وكيف نبني بيوتنا في قلوبنا حين تبتعد عنا الأرض.", date: "📅 إصدار جديد", price: "300" },
+                    { title: "رسائل لم تصل إلى أمي", desc: "عن رائحة الخبز، وتجاعيد اليدين التي حملت العالم، كلمات ممتنة للأمان الأول الذي عرفناه في هذا الكون.", date: "📘 بعد شهرين بإذن الله", price: "300" },
+                    { title: "ترميم الروح: ما بعد الانكسار", desc: "لأن الانكسار ليس النهاية، بل هو بداية لضوء جديد. دليل هادئ لكل من يحاول جمع شتات نفسه مجددًا.", date: "📅 قريباً", price: "300" },
+                    { title: "رائحة بيتنا القديم", desc: "نصوص تأخذك من يدك لتمشي في أزقة الطفولة، بين أصوات الجيران وضحكاتنا التي لا تزال هناك.", date: "📅 قريباً", price: "300" },
+                    { title: "شباك نور: رسائل يومية", desc: "كلمات قصيرة للصباحات المتعبة، لتقول لك أنك لست وحدك، وأن كل شروق يحمل معه فرصة جديدة.", date: "✨ قريباً", price: "300" }
+                ]
+            },
+            sv: {
+                releases_title: "✨ Nya Releaser",
+                releases_sub: "Här är det senaste som skrivits... nya ord, men med en gammal känsla du känt förut.",
+                gallery_books_title: "📚 Hela kollektionen i en bild",
+                gallery_books_desc: "Denna bild samlar alla nya utgåvor i en konstnärlig touch.",
+                soon: "Kommer snart 🛒",
+                currency: "SEK",
+                books: [
+                    { title: "Exil & Immigranter: Varför är vi här?", desc: "En filosofisk resa som utforskar meningen med ett alternativt hemland och hur vi bygger hem i våra hjärtan.", date: "📅 Ny utgåva", price: "300" },
+                    { title: "Brev som aldrig nådde min mamma", desc: "Om doften av bröd och händerna som bar världen. Tacksamma ord för den första tryggheten.", date: "📘 Om två månader", price: "300" },
+                    { title: "Att hela själen: Efter krossen", desc: "För att slutet inte är slutet, utan början på ett nytt ljus. En guide för att samla ihop sig själv igen.", date: "📅 Kommer snart", price: "300" },
+                    { title: "Doften av vårt gamla hem", desc: "Texter som tar dig i handen genom barndomens gränder, bland grannars röster och våra skratt.", date: "📅 Kommer snart", price: "300" },
+                    { title: "Ljusets fönster: Dagliga meddelanden", desc: "Korta ord för trötta morgnar, för att säga att du inte är ensam och varje soluppgång är en ny chans.", date: "✨ Kommer snart", price: "300" }
+                ]
+            }
+        };
+
+        function renderBooks() {
+            const lang = localStorage.getItem("lang") || "ar";
+            const data = booksData[lang];
+            const grid = document.getElementById("booksGrid");
+
+            // تحديث النصوص الثابتة في الصفحة
+            document.querySelectorAll("[data-key]").forEach(el => {
+                el.innerText = data[el.getAttribute("data-key")];
+            });
+
+            // إنشاء بطاقات الكتب
+            grid.innerHTML = data.books.map(book => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="card book-card h-100 shadow-sm p-3 text-center">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="book-title text-pink fw-bold">${book.title}</h5>
+                            <p class="book-desc small">${book.desc}</p>
+                            <div class="mt-auto">
+                                <p class="text-muted small mb-2">${book.date}</p>
+                                <div class="price-tag">💰 ${book.price} ${data.currency}</div>
+                                <a href="#" class="btn btn-outline-pink w-100">${data.soon}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener("DOMContentLoaded", renderBooks);
+    </script>
+}

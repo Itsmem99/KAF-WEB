@@ -1,0 +1,307 @@
+﻿@page
+@model kaf.Pages.IndexModel
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+@* قسم الروبوت والترحيب *@
+<div class="robot-section pt-5">
+    <div class="ai-hero text-center">
+        <div class="robot-container" id="mainRobot">
+            <div class="robot-head">
+                <div class="robot-eye left"><div class="eye-pupil"></div></div>
+                <div class="robot-eye right"><div class="eye-pupil"></div></div>
+                <div class="robot-mouth"></div>
+            </div>
+        </div>
+
+        <div id="quoteBubble" class="quote-bubble shadow-sm">
+            <p id="dailyQuote">جاري استحضار فكرة... ✨</p>
+        </div>
+
+        <h1 class="ai-title mt-4" id="mainTitle">موقع كاف</h1>
+        <p class="ai-subtitle fw-light" id="subTitle">كتب تشع من تأليف مها خليفه ✨</p>
+
+        <div class="creative-tools mt-4">
+            <button class="btn btn-outline-dark btn-sm rounded-pill px-4 me-2" onclick="toggleLanguage()">
+                <i class="fas fa-language"></i> <span id="langBtnIndex">Svenska</span>
+            </button>
+            <button class="btn btn-pink-glow btn-sm rounded-pill px-4" onclick="shareMagic()">
+                <i class="fas fa-share-alt"></i> <span id="shareBtn">مشاركة الأثر</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+@* زر استكشاف الكتب *@
+<div class="container my-5 text-center">
+    <a asp-page="/Books/Details" class="btn btn-pink-glow btn-lg pulse-button shadow-sm px-5 rounded-pill">
+        <span id="exploreBtn">استكشف الكتب 📚</span>
+    </a>
+</div>
+
+@* عداد الزوار *@
+<div class="visitor-counter text-center my-5">
+    <div class="counter-box glass-effect p-3 rounded-pill d-inline-block px-5 shadow-sm border">
+        <span class="icon-pulse">✨</span>
+        <p id="visitorText" class="mb-0 fw-bold d-inline ms-2">جاري التحميل...</p>
+    </div>
+</div>
+
+@* قسم التعليقات *@
+<div class="container my-5 pb-5">
+    <div class="comments-section shadow-sm p-4 rounded-5 bg-white border">
+        <h4 class="mb-4 text-pink-tech fw-bold" id="commentsTitle">💬 كلمات الزوّار</h4>
+
+        <div class="input-group mb-3 border rounded-4 overflow-hidden shadow-sm">
+            <textarea id="commentInput" class="form-control border-0 p-3" placeholder="اكتب جملة… واتركها هنا 🤍" rows="2"></textarea>
+        </div>
+
+        <div class="text-end">
+            <button class="btn btn-pink-glow px-5 rounded-pill" onclick="addComment()" id="sendBtn">أرسل الكلمة ✨</button>
+        </div>
+
+        <hr class="opacity-10" />
+        <p class="text-muted small">
+            <span id="effectText">أثر الزوّار:</span> <span id="commentCount" class="fw-bold text-pink-tech">0</span> <span id="wordText">كلمة محفوظة</span>
+        </p>
+
+        <div id="commentsList" class="mt-4 custom-scrollbar">
+            @* تظهر التعليقات هنا بواسطة JS *@
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const indexTranslations = {
+            ar: {
+                title: "موقع كاف", sub: "كتب تشع من تأليف مها خليفه ✨",
+                lang: "Svenska", share: "مشاركة الأثر", explore: "استكشف الكتب 📚",
+                visitor: "مرّ من هنا {n} قلبًا 🤍", comments: "💬 كلمات الزوّار",
+                send: "أرسل الكلمة ✨", effect: "أثر الزوّار:", word: "كلمة محفوظة",
+                placeholder: "اكتب جملة… واتركها هنا 🤍"
+            },
+            sv: {
+                title: "Kaf Webbplats", sub: "Böcker som strålar av Maha Khalifa ✨",
+                lang: "العربية", share: "Dela Magi", explore: "Utforska Böcker 📚",
+                visitor: "{n} hjärtan har passerat här 🤍", comments: "💬 Besökarnas ord",
+                send: "Skicka ordet ✨", effect: "Besökarnas avtryck:", word: "sparade ord",
+                placeholder: "Skriv en mening... lämna den här 🤍"
+            }
+        };
+
+        // تتبع حركة العين
+        document.addEventListener("mousemove", (e) => {
+            const pupils = document.querySelectorAll(".eye-pupil");
+            pupils.forEach(pupil => {
+                const rect = pupil.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / 30;
+                const y = (e.clientY - rect.top) / 30;
+                pupil.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // ميزة المشاركة
+        async function shareMagic() {
+            const shareData = { title: 'موقع كاف', text: 'اكتشفوا عالم مها خليفة ✨', url: window.location.href };
+            try { await navigator.share(shareData); } catch (err) { alert("تم نسخ رابط الموقع! 🔗"); }
+        }
+
+        // تبديل اللغة داخل الانديكس
+        function toggleLanguage() {
+            let current = localStorage.getItem("lang") === "sv" ? "ar" : "sv";
+            localStorage.setItem("lang", current);
+            location.reload(); // لإعادة تحميل الترجمة من الـ Layout والانديكس معاً
+        }
+
+        // التعليقات
+        function addComment() {
+            const input = document.getElementById("commentInput");
+            if (!input.value.trim()) return;
+            let saved = JSON.parse(localStorage.getItem("kaf_comments") || "[]");
+            saved.unshift({ text: input.value, date: new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}) });
+            localStorage.setItem("kaf_comments", JSON.stringify(saved));
+            input.value = "";
+            loadComments();
+        }
+
+        function loadComments() {
+            const list = document.getElementById("commentsList");
+            const saved = JSON.parse(localStorage.getItem("kaf_comments") || "[]");
+            list.innerHTML = saved.map(c => `
+                <div class="comment-item mb-3 p-3 rounded-4 shadow-sm bg-light border-end border-pink-tech border-5">
+                    <p class="mb-1 fw-medium">${c.text}</p>
+                    <small class="text-pink-tech opacity-75">${c.date}</small>
+                </div>
+            `).join('');
+            document.getElementById("commentCount").innerText = saved.length;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const lang = localStorage.getItem("lang") || "ar";
+            const content = indexTranslations[lang];
+
+            // تطبيق النصوص
+            document.getElementById("mainTitle").innerText = content.title;
+            document.getElementById("subTitle").innerText = content.sub;
+            document.getElementById("langBtnIndex").innerText = content.lang;
+            document.getElementById("shareBtn").innerText = content.share;
+            document.getElementById("exploreBtn").innerText = content.explore;
+            document.getElementById("commentsTitle").innerText = content.comments;
+            document.getElementById("sendBtn").innerText = content.send;
+            document.getElementById("effectText").innerText = content.effect;
+            document.getElementById("wordText").innerText = content.word;
+            document.getElementById("commentInput").placeholder = content.placeholder;
+
+            // العداد والاقتباسات
+            const quotes = ["أنتِ النسخة الأجمل من مستقبلك 🌸", "البرمجة فن حل المشكلات 💻", "لا بأس أن تتعثر، المهم أن تنهض 🚀"];
+            document.getElementById("dailyQuote").innerText = quotes[Math.floor(Math.random() * quotes.length)];
+            setTimeout(() => document.getElementById("quoteBubble").classList.add("show"), 1000);
+
+            let visits = parseInt(localStorage.getItem("kaf_total_visits") || 0) + 1;
+            localStorage.setItem("kaf_total_visits", visits);
+            document.getElementById("visitorText").innerText = content.visitor.replace("{n}", visits);
+
+            loadComments();
+        });
+    </script>
+}
+
+<style>
+    /* ستايلات الروبوت */
+    .robot-container {
+        width: 140px;
+        margin: 0 auto;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .robot-head {
+        background: #222;
+        height: 90px;
+        border-radius: 35px 35px 15px 15px;
+        position: relative;
+        border: 3px solid var(--pink-tech);
+        box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+    }
+
+    .robot-eye {
+        background: #00fbff;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        position: absolute;
+        top: 25px;
+        box-shadow: 0 0 15px #00fbff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .eye-pupil {
+        background: #000;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+    }
+
+    .left {
+        left: 25px;
+    }
+
+    .right {
+        right: 25px;
+    }
+
+    .robot-mouth {
+        width: 30px;
+        height: 4px;
+        background: var(--pink-tech);
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+    }
+
+    /* الفقاعة والأزرار */
+    .quote-bubble {
+        max-width: 250px;
+        margin: 15px auto;
+        padding: 12px 20px;
+        background: white;
+        border-radius: 20px;
+        transform: scale(0);
+        transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-style: italic;
+        border: 1px solid #eee;
+    }
+
+        .quote-bubble.show {
+            transform: scale(1);
+        }
+
+    .btn-pink-glow {
+        background: var(--pink-tech);
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-pink-glow:hover {
+            background: #b82a6f;
+            color: white;
+            transform: scale(1.05);
+        }
+
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+    }
+
+    .custom-scrollbar {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    @@keyframes float {
+        0%, 100%
+
+    {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    }
+
+    .icon-pulse {
+        display: inline-block;
+        animation: heartBeat 2s infinite;
+    }
+    @@keyframes heartBeat {
+        0%, 100%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    }
+
+    body.dark-mode .comments-section {
+        background: #1e1e1e !important;
+        border-color: #333 !important;
+    }
+
+    body.dark-mode .quote-bubble {
+        background: #252525;
+        border-color: #444;
+        color: #eee;
+    }
+</style>

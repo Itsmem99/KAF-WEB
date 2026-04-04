@@ -1,0 +1,258 @@
+﻿@page
+@model kaf.Pages.DetailsModel
+@{
+    ViewData["Title"] = "تفاصيل الكتاب";
+}
+
+<div class="book-details-container my-5 px-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden hero-book p-4 p-md-5 mb-5">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center mb-4 mb-md-0">
+                        <div class="book-cover-wrapper">
+                            <img src="~/images/12345.jpg" class="img-fluid rounded-4 shadow-sm" alt="غلاف الكتاب" />
+                            <div class="book-badge">الأكثر قراءة 🔥</div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 text-end">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-start">
+                                <li class="breadcrumb-item"><a href="/" class="text-pink">الرئيسية</a></li>
+                                <li class="breadcrumb-item active">إصداراتنا</li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="display-5 fw-bold text-pink mb-2">ما أحد قال لي كذا</h1>
+                        <p class="text-muted mb-4">
+                            <i class="fas fa-pen-nib me-1"></i> بقلم المبدعة: <strong>مها خليفة</strong>
+                            <span class="mx-2">|</span>
+                            <i class="far fa-calendar-alt me-1"></i> 27 / 12 / 2025
+                        </p>
+
+                        <div class="rating-display mb-4">
+                            <div class="stars text-warning fs-4">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-secondary fs-6 ms-2">(4.9/5 بناءً على 300 تقييم)</span>
+                            </div>
+                        </div>
+
+                        <p class="book-description fs-5 lh-lg text-secondary">
+                            هذا الكتاب كُتب لمن شعروا كثيرًا، ولم يجدوا من يشرح لهم أن شعورهم طبيعي.
+                            هو ليس دليل حياة جاف، بل هو <strong>كتف تميل عليه</strong> حين تضيق المسافات.
+                            كل صفحة فيه تهمس بشيء كنت أتمنى أن أسمعه في وقتٍ سابق.
+                        </p>
+
+                        <div class="book-stats d-flex gap-4 mt-4">
+                            <div class="stat-item">
+                                <span class="d-block fw-bold text-pink">الافضل مبيعا</span>
+                                <small class="text-muted">نسخة رقمية</small>
+                            </div>
+                            <div class="stat-item">
+                                <span class="d-block fw-bold text-pink"></span>
+                                <small class="text-muted">8 قراء مستفيدين</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-7">
+                    <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                        <h5 class="fw-bold mb-4 border-bottom pb-2">هذا الكتاب لك إذا:</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-pink me-2"></i> تحب الكتب التي تحاكي المشاعر الصادقة.</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-pink me-2"></i> مررت بفترات صمت طويلة وتبحث عن صوت يمثلك.</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-pink me-2"></i> تبحث عن كلمات تفهمك دون إلقاء أحكام.</li>
+                        </ul>
+                        <blockquote class="custom-quote p-4 rounded-4 mt-4">
+                            “أحيانًا لا نحتاج حلًا برمجياً أو منطقياً، نحتاج فقط أن يقول أحد: أنا فاهمك.”
+                        </blockquote>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="bg-pink-light p-4 rounded-4 shadow-sm h-100 border-start border-pink border-4">
+                        <h5 class="fw-bold mb-3">عن المؤلفة والمنصة 💻✨</h5>
+                        <p class="small text-muted">
+                            بصفتي مبرمجة في العشرينات، قمت بتطوير هذه المنصة بنفسي لأجمع فيها بين تقنيات الويب (ASP.NET) وبين شغفي في كتابة المحتوى الذي يلامس الهوية والدين والمجتمع.
+                        </p>
+                        <a href="/About" class="btn btn-outline-pink btn-sm rounded-pill mt-2">تعرف علي أكثر</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comments-section bg-white p-4 p-md-5 rounded-5 shadow-sm">
+                <h3 class="fw-bold mb-4">
+                    💬 أصداء القراء
+                    <span class="badge rounded-pill bg-pink-soft text-pink ms-2" id="commentCount">0</span>
+                </h3>
+
+                <div class="comment-form mb-5">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">شاركنا شعورك حول الكتاب..</label>
+                        <textarea id="commentInput" class="form-control rounded-4 shadow-none" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="rating-input text-warning">
+                            <span class="small text-muted me-2">تقييمك:</span>
+                            <i class="far fa-star cursor-pointer"></i>
+                            <i class="far fa-star cursor-pointer"></i>
+                            <i class="far fa-star cursor-pointer"></i>
+                            <i class="far fa-star cursor-pointer"></i>
+                            <i class="far fa-star cursor-pointer"></i>
+                        </div>
+                        <button class="btn btn-pink rounded-pill px-5 shadow-sm" onclick="addComment()">إرسال ✨</button>
+                    </div>
+                </div>
+
+                <div id="commentsList" class="mt-4">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .about-container, .book-details-container {
+        direction: rtl;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    .text-pink {
+        color: #d63384 !important;
+    }
+
+    .btn-pink {
+        background-color: #d63384;
+        color: white;
+        border: none;
+    }
+
+        .btn-pink:hover {
+            background-color: #b82a6f;
+            color: white;
+        }
+
+    .bg-pink-light {
+        background-color: #fff5f8;
+    }
+
+    .bg-pink-soft {
+        background-color: #fce4ec;
+    }
+
+    .hero-book {
+        background: linear-gradient(135deg, #ffffff 0%, #fff9fb 100%);
+        border: 1px solid #fce4ec;
+    }
+
+    .book-cover-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+        .book-cover-wrapper img {
+            width: 220px;
+            transition: 0.3s;
+        }
+
+        .book-cover-wrapper:hover img {
+            transform: rotate(-3deg) scale(1.02);
+        }
+
+    .book-badge {
+        position: absolute;
+        top: 10px;
+        right: -10px;
+        background: #ffc107;
+        color: #000;
+        font-size: 12px;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .custom-quote {
+        background: #f8f9fa;
+        border-right: 5px solid #d63384;
+        font-style: italic;
+        color: #555;
+    }
+
+    .form-control:focus {
+        border-color: #d63384;
+        box-shadow: 0 0 0 0.2rem rgba(214, 51, 132, 0.1);
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .cursor-pointer:hover {
+            transform: scale(1.2);
+        }
+
+    .btn-outline-pink {
+        border-color: #d63384;
+        color: #d63384;
+    }
+
+        .btn-outline-pink:hover {
+            background-color: #d63384;
+            color: white;
+        }
+
+    /* تنسيق التعليق بعد الإضافة */
+    .comment-item {
+        border-bottom: 1px solid #eee;
+        padding: 15px 0;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    let count = 0;
+    function addComment() {
+        const input = document.getElementById('commentInput');
+        const list = document.getElementById('commentsList');
+        const countDisplay = document.getElementById('commentCount');
+
+        if (input.value.trim() === "") return;
+
+        count++;
+        countDisplay.innerText = count;
+
+        const div = document.createElement('div');
+        div.className = "comment-item";
+        div.innerHTML = `
+            <div class="d-flex align-items-center mb-2">
+                <div class="bg-pink-soft rounded-circle px-3 py-2 text-pink fw-bold me-2">ق</div>
+                <strong class="me-2">قارئ متفاعل</strong>
+                <small class="text-muted">الآن</small>
+            </div>
+            <p class="mb-0 text-secondary ms-5">${input.value}</p>
+        `;
+
+        list.prepend(div);
+        input.value = "";
+    }
+</script>

@@ -1,0 +1,362 @@
+﻿@page
+@model kaf.Pages.AboutModel
+
+<div class="about-container my-5 px-3" id="aboutPage">
+    <div class="text-start mb-4">
+        <button class="btn btn-lang shadow-sm rounded-pill px-4" onclick="toggleAboutLang()">
+            <i class="fas fa-globe-europe me-2"></i> <span id="langBtnText">Svenska</span>
+        </button>
+    </div>
+
+    <div class="row align-items-center mb-5 hero-about p-4 p-md-5 rounded-5 shadow-sm overflow-hidden">
+        <div class="col-lg-7 text-end order-2 order-lg-1 content-fade">
+            <span class="badge bg-pink mb-2 rounded-pill px-3 py-2" id="ageBadge">عشرينية بشغف لا ينتهي 💫</span>
+            <h1 class="display-4 fw-bold text-pink mb-3" id="mainName">مها خليفة</h1>
+            <h4 class="text-muted mb-4 fw-light" id="subTitle">مبرمجة بنبض أدبي.. أصيغ الأكواد كما أصيغ القصائد</h4>
+            <p class="lead text-secondary lh-lg" id="bioText">
+                في العشرينيات من عمري، أؤمن أن التعلم رحلة لا تنتهي. هذه المنصة ليست مجرد موقع، بل هي <strong>مساحة برمجتها بنفسي</strong> لتكون بيتي الرقمي. أكتب الكتب وأغزل الشعر عن <span class="text-pink">الغربة، الوطن، الهوية، والدين</span>. أؤمن بالكلمة التي تبني، وأتقبل الآراء التي تفتح آفاقاً جديدة.
+            </p>
+            <p>اول تطبيق صمتته اسمه كان بمكياج او بدون وفيه يعني تعرف نوع بشرتك والمكياج المناسب ونصايح الخبراء وايضا تحديات العنايه بالبشره </p>
+        </div>
+        <div class="col-lg-5 text-center order-1 order-lg-2 mb-4 mb-lg-0">
+            <div class="profile-frame shadow-lg">
+                <img src="~/images/logo.png"مها خليفة" class="img-fluid profile-img" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5 text-center">
+        <div class="col-md-10 mx-auto">
+            <div class="tiktok-stats p-4 rounded-4 shadow-sm bg-white border-bottom border-pink border-4">
+                <h3 class="mb-3" id="tkTitle">📱 عائلتي الرقمية</h3>
+                <div class="d-inline-block">
+                    <span class="display-4 fw-bold text-pink">12K+</span>
+                    <p class="text-muted fw-bold" id="tkSub">قلبٌ يقرأ لي</p>
+                </div>
+                <p class="mt-3 text-secondary px-md-5" id="tkDesc">
+                    نحول المشاعر المختلطة عن المجتمع والحياة إلى نصوص تلامس الروح.
+                </p>
+                    <i class="fab fa-tiktok me-2"></i> TikTok ♪
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 mb-4">
+            <h3 class="text-pink fw-bold text-center" id="expTitle">💼 رحلتي المهنية والقيادية</h3>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="activity-card p-4 h-100 rounded-4 shadow-sm border-top border-pink border-4 bg-white text-center">
+                <div class="icon-box mb-3">🏷️</div>
+                <h5 class="fw-bold" id="card1Title">قائدة فريق في H&M</h5>
+                <p class="text-muted small" id="card1Desc">أدرت فريق العمل في مستودع الملابس، حيث تعلمت الدقة في التنظيم، مهارات الإدارة، وكيفية توجيه الطاقات لتحقيق الأهداف.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="activity-card p-4 h-100 rounded-4 shadow-sm border-top border-pink border-4 bg-white text-center">
+                <div class="icon-box mb-3">📚</div>
+                <h5 class="fw-bold" id="card2Title">تأليف الكتب والشعر</h5>
+                <p class="text-muted small" id="card2Desc">أكتب عن عمق الحياة والمجتمع. شعري هو مرآة لغربة الروح والحنين للوطن، وقصائدي تحاكي قيم الدين والهوية.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="activity-card p-4 h-100 rounded-4 shadow-sm border-top border-pink border-4 bg-white text-center">
+                <div class="icon-box mb-3">🛡️</div>
+                <h5 class="fw-bold" id="card3Title">قائدة مجموعة نسائية</h5>
+                <p class="text-muted small" id="card3Desc">قيادة وتطوير المبادرات التي تخدم النساء، وخلق بيئة آمنة تهدف للنمو الشخصي والمهني الجماعي.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5 py-5 bg-future rounded-5 position-relative shadow-sm text-center">
+        <div class="col-12">
+            <h3 class="fw-bold mb-3 text-white" id="podcastTitle">🎙️ القادم أجمل..</h3>
+            <p class="text-white-50 fs-5" id="podcastDesc">أخطط حالياً لإطلاق بودكاست بالتعاون مع شخصية ملهمة في المستقبل القريب.</p>
+            <div class="loading-dots mt-3">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 g-4 gallery-section">
+        <div class="col-12 text-center mb-2">
+            <h3 class="fw-bold text-pink" id="galleryTitle">📸 لقطات من حياتي</h3>
+        </div>
+        <div class="col-md-4">
+            <div class="gallery-item rounded-4 shadow-sm">
+                <img src="~/images/HHON.jpg" alt="H&M" class="img-fluid">
+                <div class="gallery-overlay"><span id="g1">تجربة القيادة 👑</span></div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-md-5">
+            <div class="gallery-item rounded-4 shadow-sm">
+                <img src="~/images/PRO.jpg" alt="Coding" class="img-fluid">
+                <div class="gallery-overlay"><span id="g2">صنع يدي 💻</span></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="gallery-item rounded-4 shadow-sm">
+                <img src="~/images/unnamed (7).jpg" alt="Poetry" class="img-fluid">
+                <div class="gallery-overlay"><span id="g3">نصوص شعورية 🎤</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --pink: #d63384;
+        --dark: #212529;
+    }
+
+    .about-container {
+        direction: rtl;
+        font-family: 'Cairo', sans-serif;
+        transition: 0.5s;
+    }
+
+    .btn-lang {
+        background: white;
+        color: var(--pink);
+        border: 2px solid var(--pink);
+        font-weight: bold;
+    }
+
+        .btn-lang:hover {
+            background: var(--pink);
+            color: white;
+        }
+
+    .hero-about {
+        background: linear-gradient(45deg, #fff5f8 0%, #ffffff 100%);
+        border: 1px solid #fce4ec;
+        position: relative;
+    }
+
+        .hero-about::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(214, 51, 132, 0.05);
+            border-radius: 50%;
+        }
+
+    .profile-frame {
+        width: 260px;
+        height: 260px;
+        border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+        overflow: hidden;
+        display: inline-block;
+        border: 8px solid white;
+        transition: 0.6s ease-in-out;
+    }
+
+        .profile-frame:hover {
+            border-radius: 50%;
+            transform: rotate(5deg) scale(1.05);
+            border-color: #fce4ec;
+        }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .btn-tiktok {
+        background: linear-gradient(45deg, #000, #EE1D52);
+        color: white;
+        border: none;
+    }
+
+        .btn-tiktok:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(238, 29, 82, 0.3);
+            color: white;
+        }
+
+    .activity-card {
+        transition: 0.4s;
+        border: 1px solid #f8f8f8;
+    }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(214, 51, 132, 0.1) !important;
+        }
+
+    .bg-future {
+        background: linear-gradient(135deg, #d63384, #6610f2);
+        border: none;
+    }
+
+    .loading-dots span {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin: 0 4px;
+        background: white;
+        border-radius: 50%;
+        animation: blink 1.4s infinite both;
+    }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+    @@keyframes blink {
+        0%, 80%, 100% {
+            opacity: 0.2;
+        }
+
+        40% {
+            opacity: 1;
+        }
+    }
+
+    .gallery-item {
+        height: 320px;
+        position: relative;
+        overflow: hidden;
+        cursor: crosshair;
+    }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.8s;
+        }
+
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(214, 51, 132, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.5s;
+        color: white;
+        font-weight: bold;
+        backdrop-filter: blur(4px);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.1) rotate(2deg);
+    }
+
+    .text-pink {
+        color: var(--pink) !important;
+    }
+
+    .bg-pink {
+        background-color: var(--pink) !important;
+    }
+
+    /* أنيميشن تبديل المحتوى */
+    .content-fade {
+        transition: opacity 0.4s ease;
+    }
+</style>
+
+<script>
+    const aboutTranslations = {
+        ar: {
+            btn: "Svenska",
+            name: "مها خليفة",
+            age: "عشرينية بشغف لا ينتهي 💫",
+            sub: "مبرمجة بنبض أدبي.. أصيغ الأكواد كما أصيغ القصائد",
+            bio: "في العشرينيات من عمري، أؤمن أن التعلم رحلة لا تنتهي. هذه المنصة ليست مجرد موقع، بل هي مساحة برمجتها بنفسي لتكون بيتي الرقمي. أكتب الكتب وأغزل الشعر عن الغربة، الوطن، الهوية، والدين. أؤمن بالكلمة التي تبني، وأتقبل الآراء التي تفتح آفاقاً جديدة.",
+            tkTitle: "📱 عائلتي الرقمية",
+            tkSub: "قلبٌ يقرأ لي",
+            tkDesc: "نحول المشاعر المختلطة عن المجتمع والحياة إلى نصوص تلامس الروح.",
+            expTitle: "💼 رحلتي المهنية والقيادية",
+            c1T: "قائدة فريق في H&M",
+            c1D: "أدرت فريق العمل في مستودع الملابس، حيث تعلمت الدقة في التنظيم، مهارات الإدارة، وكيفية توجيه الطاقات لتحقيق الأهداف.",
+            c2T: "تأليف الكتب والشعر",
+            c2D: "أكتب عن عمق الحياة والمجتمع. شعري هو مرآة لغربة الروح والحنين للوطن، وقصائدي تحاكي قيم الدين والهوية.",
+            c3T: "قائدة مجموعة نسائية",
+            c3D: "قيادة وتطوير المبادرات التي تخدم النساء، وخلق بيئة آمنة تهدف للنمو الشخصي والمهني الجماعي.",
+            podT: "🎙️ القادم أجمل..",
+            podD: "أخطط حالياً لإطلاق بودكاست بالتعاون مع شخصية ملهمة في المستقبل القريب.",
+            galT: "📸 لقطات من حياتي",
+            g1: "تجربة القيادة 👑", g2: "صنع يدي 💻", g3: "نصوص شعورية 🎤"
+        },
+        sv: {
+            btn: "العربية",
+            name: "Maha Khalifa",
+            age: "I 20-årsåldern med oändlig passion 💫",
+            sub: "Programmerare med en litterär puls.. Jag skapar kod som poesi",
+            bio: "I 20-årsåldern tror jag på att lärande är en resa utan slut. Denna plattform är inte bara en webbplats, det är ett utrymme jag själv har programmerat för att vara mitt digitala hem. Jag skriver böcker och poesi om främlingskap, hemland, identitet och tro. Jag tror på ord som bygger och välkomnar åsikter som öppnar nya horisonter.",
+            tkTitle: "📱 Min Digitala Familj",
+            tkSub: "Hjärtan som läser mig",
+            tkDesc: "Vi förvandlar blandade känslor om samhället och livet till texter som berör själen.",
+            expTitle: "💼 Min Karriär & Ledarskap",
+            c1T: "Teamleader på H&M",
+            c1D: "Jag ledde teamet på klädlagret, där jag lärde mig precision i organisation, ledarskap och hur man kanaliserar energi för att nå mål.",
+            c2T: "Bokförfattande & Poesi",
+            c2D: "Jag skriver om livets djup och samhället. Min poesi speglar själens längtan och nostalgi, och mina dikter rör identitet och tro.",
+            c3T: "Ledare för Kvinnogrupp",
+            c3D: "Leder och utvecklar initiativ som tjänar kvinnor och skapar en trygg miljö för personlig och professionell tillväxt.",
+            podT: "🎙️ Det bästa kommer än..",
+            podD: "Jag planerar för närvarande att starta en podcast i samarbete med en inspirerande person inom en snar framtid.",
+            galT: "📸 Ögonblick från mitt liv",
+            g1: "Ledarskapserfarenhet 👑", g2: "Handgjord kod 💻", g3: "Emotionella texter 🎤"
+        }
+    };
+
+    let isArabic = true;
+
+    function toggleAboutLang() {
+        isArabic = !isArabic;
+        const lang = isArabic ? 'ar' : 'sv';
+        const data = aboutTranslations[lang];
+
+        // تطبيق النصوص
+        document.getElementById("langBtnText").innerText = data.btn;
+        document.getElementById("mainName").innerText = data.name;
+        document.getElementById("ageBadge").innerText = data.age;
+        document.getElementById("subTitle").innerText = data.sub;
+        document.getElementById("bioText").innerHTML = data.bio;
+        document.getElementById("tkTitle").innerText = data.tkTitle;
+        document.getElementById("tkSub").innerText = data.tkSub;
+        document.getElementById("tkDesc").innerText = data.tkDesc;
+        document.getElementById("expTitle").innerText = data.expTitle;
+        document.getElementById("card1Title").innerText = data.c1T;
+        document.getElementById("card1Desc").innerText = data.c1D;
+        document.getElementById("card2Title").innerText = data.c2T;
+        document.getElementById("card2Desc").innerText = data.c2D;
+        document.getElementById("card3Title").innerText = data.c3T;
+        document.getElementById("card3Desc").innerText = data.c3D;
+        document.getElementById("podcastTitle").innerText = data.podT;
+        document.getElementById("podcastDesc").innerText = data.podD;
+        document.getElementById("galleryTitle").innerText = data.galT;
+        document.getElementById("g1").innerText = data.g1;
+        document.getElementById("g2").innerText = data.g2;
+        document.getElementById("g3").innerText = data.g3;
+
+        // تغيير اتجاه الصفحة وتنسيق النصوص
+        const container = document.getElementById("aboutPage");
+        container.style.direction = isArabic ? "rtl" : "ltr";
+        container.querySelectorAll('.text-end').forEach(el => {
+            el.classList.toggle('text-end', isArabic);
+            el.classList.toggle('text-start', !isArabic);
+        });
+    }
+</script>

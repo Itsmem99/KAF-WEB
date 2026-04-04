@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlPage">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - كاف</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        :root {
+            --pink-tech: #d63384;
+            --soft-pink: #fce4ec;
+            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [lang="ar"] {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        [lang="sv"] {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fdfdfd;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 0; /* لضمان عدم وجود مساحة فارغة فوق الهيدر */
+        }
+
+        /* --- القائمة المثبتة (Fixed/Sticky Header) --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 9999; /* لتبقى فوق كل العناصر الأخرى */
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(12px); /* تأثير الزجاج الضبابي */
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(214, 51, 132, 0.1);
+            transition: var(--transition);
+        }
+
+        /* تحسين مظهر الروابط */
+        .nav-link {
+            color: #444 !important;
+            transition: 0.3s;
+            position: relative;
+        }
+
+            .nav-link:hover {
+                color: var(--pink-tech) !important;
+            }
+
+        /* الوضع الليلي للقائمة */
+        body.dark-mode .glass-nav {
+            background: rgba(18, 18, 18, 0.9) !important;
+            border-bottom-color: #333;
+        }
+
+        body.dark-mode .nav-link {
+            color: #eee !important;
+        }
+
+        /* الأزرار */
+        .theme-btn, .lang-btn {
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-btn {
+            width: 38px;
+            background: var(--soft-pink);
+            color: var(--pink-tech);
+        }
+
+        .lang-btn {
+            padding: 0 12px;
+            background: transparent;
+            border: 2px solid var(--pink-tech);
+            color: var(--pink-tech);
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px 0;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body class="tech-pink">
+
+    <header>
+        <nav class="navbar navbar-expand-lg glass-nav shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center" asp-page="/Index">
+                    <span class="me-2">🤖</span> <span data-key="brand">كاف</span>
+                </a>
+
+                <div class="d-flex align-items-center order-lg-3 gap-2">
+                    <button class="lang-btn" onclick="toggleGlobalLang()" id="langBtn">SV</button>
+                    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                        <i class="fas fa-bars text-pink-tech"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse justify-content-center order-lg-2" id="mainNavbar">
+                    <ul class="navbar-nav fw-bold">
+                        <li class="nav-item"><a class="nav-link" asp-page="/Index" data-key="nav_home">Hem/الرئيسية</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="booksDrop" role="button" data-bs-toggle="dropdown" data-key="nav_books">mina böcker/الكتاب h/</a>
+                            <ul class="dropdown-menu shadow border-0 text-center">
+                                <li><a class="dropdown-item" asp-page="/Books/Categories" data-key="drop_cat">📁/boktyper التصنيفات</a></li>
+                                <li><a class="dropdown-item" asp-page="/Books/NewReleases" data-key="drop_new">✨kommande böckerna /الإصدارات الجديدة</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="https://mahalia5.gumroad.com" target="_blank" data-key="drop_store">/ köpa böcker online / 🛒 المتجر</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/About" data-key="nav_about">عنّي/ om mig </a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Contact" data-key="nav_contact">تواصل/kontakt</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="small mb-0" data-key="footer_made">صُنع بكل حب بواسطة مها خليفة &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // سكربت الثيم واللغة الموحد
+        function toggleGlobalLang() {
+            let current = localStorage.getItem("lang") === "sv" ? "ar" : "sv";
+            localStorage.setItem("lang", current);
+            location.reload();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            document.getElementById("themeIcon").className = isDark ? "fas fa-sun" : "fas fa-moon";
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem("lang") || "ar";
+            const savedTheme = localStorage.getItem("theme") || "light";
+
+            document.getElementById("htmlPage").lang = savedLang;
+            document.getElementById("htmlPage").dir = savedLang === "ar" ? "rtl" : "ltr";
+
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                document.getElementById("themeIcon").className = "fas fa-sun";
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

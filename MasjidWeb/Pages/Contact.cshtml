@@ -1,0 +1,141 @@
+﻿@page
+@model kaf.Pages.ContactModel
+
+<div class="container my-5 text-center">
+    <h2 class="mb-4 fw-bold text-pink" data-key="contact_title">تواصل</h2>
+
+    <p class="mb-5 text-muted px-md-5" data-key="contact_desc">
+        إذا وجدت نفسك في كلماتي، أو رغبت بمشاركة شعور… يسعدني أن أسمع منك 🤍
+    </p>
+
+    <div class="contact-card mx-auto shadow-lg p-4 p-md-5 bg-white">
+        <form action="https://formspree.io/f/xnjggzgn" method="POST" id="contactForm">
+
+            <div class="form-floating mb-3">
+                <input type="text" name="name" class="form-control" id="nameInput" placeholder="Name" required />
+                <label for="nameInput" data-key="placeholder_name">اسمك</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="email" name="email" class="form-control" id="emailInput" placeholder="Email" required />
+                <label for="emailInput" data-key="placeholder_email">بريدك الإلكتروني</label>
+            </div>
+
+            <div class="form-floating mb-4">
+                <textarea name="message" class="form-control" id="messageInput" style="height: 150px" placeholder="Message" required></textarea>
+                <label for="messageInput" data-key="placeholder_msg">رسالتك</label>
+            </div>
+
+            <button type="submit" class="btn btn-pink-glow w-100 py-3 fw-bold">
+                <span data-key="btn_send">إرسال</span> ✨
+            </button>
+
+        </form>
+    </div>
+
+    <div class="mt-5 d-flex justify-content-center gap-4 social-contact">
+        <a href="mailto:your-email@example.com" title="Email"><i class="fas fa-envelope fa-2x"></i></a>
+        <a href="https://www.tiktok.com/@@ukhtmaha" target="_blank" title="TikTok"><i class="fab fa-tiktok fa-2x"></i></a>
+    </div>
+</div>
+
+<style>
+    /* تصميم الكارت الزجاجي اللامع */
+    .contact-card {
+        max-width: 600px;
+        border-radius: 30px;
+        border: 1px solid #fce4ec;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(214, 51, 132, 0.1) !important;
+        }
+
+    /* تأثير اللمعان على الزر */
+    .btn-pink-glow {
+        background: linear-gradient(45deg, #d63384, #fd7e14);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        position: relative;
+        z-index: 1;
+        transition: 0.4s;
+    }
+
+        .btn-pink-glow:hover {
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.4);
+        }
+
+    /* تحسين الحقول (Floating Labels) */
+    .form-control {
+        border-radius: 15px;
+        border: 1px solid #eee;
+        background-color: #fafafa;
+    }
+
+        .form-control:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 10px rgba(214, 51, 132, 0.1);
+            background-color: #fff;
+        }
+
+    .text-pink {
+        color: #d63384 !important;
+    }
+
+    .social-contact a {
+        color: #ddd;
+        transition: 0.3s;
+    }
+
+        .social-contact a:hover {
+            color: #d63384;
+            transform: translateY(-3px);
+        }
+</style>
+
+@section Scripts {
+    <script>
+        const contactTranslations = {
+            ar: {
+                contact_title: "تواصل",
+                contact_desc: "إذا وجدت نفسك في كلماتي، أو رغبت بمشاركة شعور… يسعدني أن أسمع منك 🤍",
+                placeholder_name: "اسمك",
+                placeholder_email: "بريدك الإلكتروني",
+                placeholder_msg: "رسالتك",
+                btn_send: "إرسال"
+            },
+            sv: {
+                contact_title: "Kontakt",
+                contact_desc: "Om du hittar dig själv i mina ord, eller vill dela en känsla... Jag ser fram emot att höra från dig 🤍",
+                placeholder_name: "Ditt namn",
+                placeholder_email: "Din e-post",
+                placeholder_msg: "Ditt meddelande",
+                btn_send: "Skicka"
+            }
+        };
+
+        function applyContactLang() {
+            const lang = localStorage.getItem("lang") || "ar";
+            const data = contactTranslations[lang];
+
+            document.querySelectorAll("[data-key]").forEach(el => {
+                const key = el.getAttribute("data-key");
+                el.innerText = data[key];
+            });
+
+            // لتغيير الـ Placeholders في الحقول
+            document.getElementById("nameInput").placeholder = data.placeholder_name;
+            document.getElementById("emailInput").placeholder = data.placeholder_email;
+            document.getElementById("messageInput").placeholder = data.placeholder_msg;
+        }
+
+        document.addEventListener("DOMContentLoaded", applyContactLang);
+    </script>
+}

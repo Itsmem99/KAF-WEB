@@ -1,0 +1,191 @@
+﻿@page
+@model kaf.Pages.Books.CategoriesModel
+
+<div class="container py-4">
+    <h1 class="text-center mb-4 fw-bold text-pink" data-key="cat_title">📚 مكتبة مها خليفة</h1>
+
+    <div class="d-flex justify-content-center gap-2 mb-5 flex-wrap" id="filterButtons">
+        <button class="btn filter-btn active" data-filter="all" data-key="all">الكل</button>
+        <button class="btn filter-btn" data-filter="thoughts" data-key="thoughts">خواطر</button>
+        <button class="btn filter-btn" data-filter="feelings" data-key="feelings">شعور</button>
+        <button class="btn filter-btn" data-filter="human" data-key="human">إنساني</button>
+        <button class="btn filter-btn" data-filter="novel" data-key="novel">رواية</button>
+    </div>
+
+    <div class="row g-4 mb-5" id="booksContainer"></div>
+
+    <div class="testimonials-section py-5 rounded-5 glass-effect text-center position-relative overflow-hidden mt-5">
+        <h3 class="fw-bold text-pink mb-4" data-key="test_title">✨ صدى القراء</h3>
+        <div id="testimonialSlider" class="testimonial-slider px-3">
+            <div id="testimonialContent"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --pink: #d63384;
+        --soft-pink: #fce4ec;
+    }
+
+    .text-pink {
+        color: var(--pink) !important;
+    }
+
+    .filter-btn {
+        border: 2px solid var(--soft-pink);
+        color: var(--pink);
+        border-radius: 50px;
+        padding: 8px 25px;
+        font-weight: 600;
+        transition: 0.3s;
+        background: white;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+        background: var(--pink);
+        color: white;
+        border-color: var(--pink);
+    }
+
+    .book-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.4s;
+        background: #fff;
+        height: 100%;
+    }
+
+    .book-img-wrapper {
+        height: 380px;
+        overflow: hidden;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .book-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .book-badge {
+        background-color: var(--soft-pink);
+        color: var(--pink);
+        font-size: 0.75rem;
+        padding: 6px 12px;
+        border-radius: 10px;
+    }
+
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(214, 51, 132, 0.1);
+    }
+</style>
+
+@section Scripts {
+    <script>
+        const categoriesData = {
+            ar: {
+                cat_title: "📚 مكتبة مها خليفة",
+                all: "الكل", thoughts: "خواطر", feelings: "شعور", human: "إنساني", novel: "رواية",
+                test_title: "✨ صدى القراء",
+                testimonials: [
+                    { name: "سارة م.", text: "كتاب 'ما أحد قال لي كذا' لامس روحي وكأنه يتحدث عني شخصياً." },
+                    { name: "خالد أ.", text: "رواية 'شفرة روح' دمجت بين عالم التقنية والمشاعر بأسلوب عبقري." }
+                ],
+                books: [
+                    { id: 1, title: "ما أحد قال لي كذا", tags: "خواطر • رحلة العمر", cats: ["thoughts", "human"], img: "IMG_8065.jpg", badge: "الأكثر مبيعاً ✨", url: "https://mahalia5.gumroad.com/l/slqtcz" },
+                    { id: 2, title: "الشفاء بعد علاقة مؤلمة", tags: "شعور • تعافي", cats: ["feelings", "human"], img: "12345.jpg", badge: "إصدار ملهم", url: "https://mahalia5.gumroad.com/l/HEALING" },
+                    { id: 3, title: "المدينة التي لا تناديني باسمي", tags: "رواية • إنساني", cats: ["novel", "human"], img: "IMG_0873 (1).jpg", badge: "", url: "https://mahalia5.gumroad.com/l/CITY" },
+                    { id: 4, title: "القهوة التي لا تُشرب وحدها", tags: "رواية • مشاعر", cats: ["novel", "thoughts"], img: "ericoffe.jpg", badge: "☕ متاح ورقي", url: "https://mahalia5.gumroad.com/l/ericoffe" },
+                    { id: 5, title: "شفرة روح", tags: "رواية • برمجة • غموض", cats: ["novel", "thoughts"], img: "IT.jpg", badge: "تكنولوجيا وأدب 💻", url: "https://mahalia5.gumroad.com/l/IT" },
+                    { id: 6, title: "HON", tags: "حقيقة • أنثى • مجتمع", cats: ["human", "novel"], img: "HON.jpg", badge: "قوة المرأة 🌸", url: "https://mahalia5.gumroad.com/l/HON" },
+                    { id: 7, title: "عندما اختفت النجوم", tags: "رعب • غموض • فان غوخ", cats: ["novel", "human"], img: "star.jpg", badge: "خيال مريب", url: "https://mahalia5.gumroad.com/l/star" }
+                ]
+            },
+            sv: {
+                cat_title: "📚 Maha Khalifas Böcker",
+                all: "Alla", thoughts: "Tankar", feelings: "Känslor", human: "Humanitet", novel: "Roman",
+                test_title: "✨ Läsarnas Röster",
+                testimonials: [
+                    { name: "Sara M.", text: "'Ingen sa detta till mig' rörde min själ." }
+                ],
+                books: [
+                    { id: 1, title: "Ingen sa detta till mig", tags: "Tankar • Livsresa", cats: ["thoughts", "human"], img: "1.jpg", badge: "Bestseller ✨", url: "https://mahalia5.gumroad.com/l/slqtcz" },
+                    { id: 2, title: "Healing efter ett förhållande", tags: "Känslor • Återhämtning", cats: ["feelings", "human"], img: "2.png", badge: "Inspirerande", url: "https://mahalia5.gumroad.com/l/HEALING" },
+                    { id: 3, title: "Staden som inte kallar mig vid namn", tags: "Roman • Humanitet", cats: ["novel", "human"], img: "3.jpg", badge: "", url: "https://mahalia5.gumroad.com/l/CITY" },
+                    { id: 4, title: "Kaffet som inte dricks ensamt", tags: "Roman • Kärlek", cats: ["novel", "thoughts"], img: "4.jpg", badge: "☕ Finns som bok", url: "https://mahalia5.gumroad.com/l/ericoffe" },
+                    { id: 5, title: "Själens Kod (Soul Code)", tags: "Roman • Programmering", cats: ["novel", "thoughts"], img: "5.jpg", badge: "Kod möter äventyr 💻", url: "https://mahalia5.gumroad.com/l/IT" },
+                    { id: 6, title: "HON", tags: "Sanning • Kvinna • Samhälle", cats: ["human", "novel"], img: "7.jpg", badge: "Kvinnlig kraft 🌸", url: "https://mahalia5.gumroad.com/l/HON" },
+                    { id: 7, title: "När stjärnorna försvann", tags: "Skräck • Mystik", cats: ["novel", "human"], img: "6.jpg", badge: "Mysterium", url: "https://mahalia5.gumroad.com/l/star" }
+                ]
+            }
+        };
+
+        let testimonialIndex = 0;
+
+        function renderContent(filter = "all") {
+            const lang = localStorage.getItem("lang") || "ar";
+            const data = categoriesData[lang];
+            const container = document.getElementById("booksContainer");
+
+            document.querySelectorAll("[data-key]").forEach(el => {
+                const key = el.getAttribute("data-key");
+                if (data[key]) el.innerText = data[key];
+            });
+
+            const filteredBooks = data.books.filter(b => filter === "all" || b.cats.includes(filter));
+
+            container.innerHTML = filteredBooks.map(book => `
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="${book.url}" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div class="card book-card shadow-sm">
+                            <div class="book-img-wrapper">
+                                <img src="/images/${book.img}" class="book-img" onerror="this.src='https://via.placeholder.com/300x450?text=Image+Not+Found'">
+                            </div>
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold text-pink mb-1">${book.title}</h5>
+                                <p class="text-muted small mb-2">${book.tags}</p>
+                                ${book.badge ? `<span class="badge book-badge">${book.badge}</span>` : ''}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+
+            updateTestimonial();
+        }
+
+        function updateTestimonial() {
+            const lang = localStorage.getItem("lang") || "ar";
+            const tests = categoriesData[lang].testimonials;
+            const content = document.getElementById("testimonialContent");
+            if(!content || tests.length === 0) return;
+
+            content.innerHTML = `
+                <div class="testimonial-item p-4">
+                    <p class="fs-5 italic text-dark">"${tests[testimonialIndex].text}"</p>
+                    <h6 class="fw-bold text-pink">- ${tests[testimonialIndex].name}</h6>
+                </div>
+            `;
+            testimonialIndex = (testimonialIndex + 1) % tests.length;
+        }
+
+        setInterval(updateTestimonial, 5000);
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                renderContent(this.getAttribute("data-filter"));
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => renderContent());
+    </script>
+}
